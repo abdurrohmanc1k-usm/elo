@@ -73,7 +73,6 @@
     <!-- Cards -->
     <string name="card_media">Media</string>
     <string name="card_gallery">PC gallery</string>
-    <string name="card_touchpad">Touchpad</string>
     <string name="card_commands">Commands</string>
     <string name="card_volume">PC volume</string>
     <string name="card_permissions">Permissions needed</string>
@@ -165,20 +164,40 @@
     <string name="gallery_download_failed">Could not download from \"%1$s\". Try again.</string>
 
     <!-- Touchpad -->
-    <string name="touchpad_hint">Drag to move. Two fingers to scroll.</string>
     <string name="touchpad_type">Type here to write on the PC</string>
     <string name="touchpad_keyboard">Keyboard</string>
     <string name="mouse_left">Left</string>
     <string name="mouse_middle">Middle</string>
     <string name="mouse_right">Right</string>
     <string name="key_enter">Enter</string>
-    <string name="key_backspace">Delete</string>
+    <string name="key_backspace">Backspace</string>
     <string name="key_escape">Esc</string>
     <string name="key_tab">Tab</string>
     <string name="key_left">←</string>
     <string name="key_up">↑</string>
     <string name="key_down">↓</string>
     <string name="key_right">→</string>
+    <string name="remote_input_title">Remote input</string>
+    <string name="remote_input_hint">Move with one finger. Tap to click, two fingers to scroll or right click, hold to drag.</string>
+    <string name="remote_input_dragging">Dragging. Lift your finger to drop.</string>
+    <string name="remote_input_blocked">Turn on remote control for this phone on the computer.</string>
+    <string name="remote_input_tuning">Sensitivity</string>
+    <string name="remote_input_pointer_speed">Pointer speed</string>
+    <string name="remote_input_acceleration">Pointer acceleration</string>
+    <string name="remote_input_acceleration_hint">A faster finger moves the pointer farther.</string>
+    <string name="remote_input_scroll_speed">Scroll speed</string>
+    <string name="remote_input_reverse_scroll">Reverse scrolling</string>
+    <string name="remote_input_reverse_scroll_hint">Content moves against your fingers, like a mouse wheel.</string>
+    <string name="remote_input_reset">Reset</string>
+    <string name="key_delete">Delete</string>
+    <string name="key_home">Home</string>
+    <string name="key_end">End</string>
+    <string name="key_page_up">PgUp</string>
+    <string name="key_page_down">PgDn</string>
+    <string name="modifier_ctrl">Ctrl</string>
+    <string name="modifier_alt">Alt</string>
+    <string name="modifier_shift">Shift</string>
+    <string name="modifier_super">Super</string>
 
     <!-- Commands and volume -->
     <string name="commands_empty">No commands set up on the PC.</string>

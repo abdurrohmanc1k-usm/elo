@@ -78,7 +78,7 @@ app/src/main/kotlin/app/elo/android/
 | Fotos no PC | Serve álbuns, itens (paginação por `before`), miniaturas e arquivos pelo MediaStore; `changed` quando entra foto nova; `thumbnail` com `missing: true` quando não há miniatura. | `elo.gallery.*` |
 | Galeria do PC | Grade com cabeçalhos por data, abertura animada da foto e baixar para `Downloads/Elo`. | `elo.gallery.*` |
 | Encontrar | O PC faz o celular tocar no volume máximo até tocar em Parar (tela cheia); o botão Tocar faz o PC tocar. | `findmyphone.request` |
-| Touchpad e teclado | Touchpad em tela cheia com resposta tátil (toque, duplo toque, toque longo, dois dedos rolam), botões do mouse e teclado remoto que envia cada letra na hora. | `mousepad.request` |
+| Controle remoto | Tela "Controle remoto": touchpad em tela cheia com resposta tátil (um dedo move, toque clica, dois dedos rolam, toque com dois dedos é o botão direito e com três o do meio, toque longo segura o botão para arrastar), botões do mouse, teclado remoto que envia cada letra na hora com Ctrl, Alt, Shift e Super valendo para a próxima tecla, e uma folha de sensibilidade (velocidade e aceleração do ponteiro, velocidade e sentido da rolagem). Quando o PC responde `keyboardstate` com `false` (o PC com LineageOS antes de a pessoa permitir este celular), a tela mostra um aviso. | `mousepad.request`, `mousepad.keyboardstate` |
 | Comandos | Lista os comandos do PC, executa e mostra a saída. | `runcommand*` |
 | Volume do PC | Volume, mudo e saída padrão de cada saída de som. | `systemvolume*` |
 | Sinal da operadora | Envia o sinal e o tipo de rede de cada chip. | `connectivity_report` |

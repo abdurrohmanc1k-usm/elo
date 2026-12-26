@@ -28,7 +28,7 @@ Connect não tem. Por isso também conversa com o KDE Connect oficial, o GSConne
 | Handoff | Sugestão "continuar no computador" | Sugestão "continuar no celular" |
 | Webcam | Câmera do celular como câmera do PipeWire | |
 | Tela | Espelhar e controlar o celular com mouse e teclado | |
-| Touchpad e teclado | | Celular controla o computador |
+| Controle remoto (touchpad e teclado) | | Celular controla o computador (GNOME pelo portal; LineageOS para PCs pelo app do sistema) |
 | Encontrar | Faz o computador tocar | Faz o celular tocar alto |
 | GNOME | Celular no topo da tela (bateria, sinal, o que toca, notificações, ações rápidas) e contatos e conversas na busca da Visão Geral | |
 | Mais | Bateria, sinal da operadora, contatos | Bateria, volume, bloquear, comandos |

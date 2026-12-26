@@ -52,7 +52,7 @@ private class QuickAction(
 class QuickActionScope(
     val device: DeviceSnapshot,
     val pickFiles: () -> Unit,
-    val openTouchpad: () -> Unit,
+    val openRemoteInput: () -> Unit,
     val toast: (Int) -> Unit,
 )
 
@@ -66,14 +66,14 @@ private val actions = listOf(
         Elo.plugins.get<FindMyPhonePlugin>().ringRemote(scope.device.id)
         scope.toast(R.string.ring_sent)
     },
-    QuickAction("mousepad", PacketTypes.MOUSEPAD_REQUEST, Icons.Rounded.Mouse, R.string.card_touchpad) { it.openTouchpad() },
+    QuickAction("mousepad", PacketTypes.MOUSEPAD_REQUEST, Icons.Rounded.Mouse, R.string.remote_input_title) { it.openRemoteInput() },
 )
 
-/** Botões redondos de ação rápida (enviar arquivo, área de transferência, tocar, touchpad). */
+/** Botões redondos de ação rápida (enviar arquivo, área de transferência, tocar, controle remoto). */
 @Composable
 fun QuickActions(
     device: DeviceSnapshot,
-    onOpenTouchpad: () -> Unit,
+    onOpenRemoteInput: () -> Unit,
     modifier: Modifier = Modifier,
     container: Color = MaterialTheme.colorScheme.surface,
     content: Color = MaterialTheme.colorScheme.primary,
@@ -89,7 +89,7 @@ fun QuickActions(
     val scope = QuickActionScope(
         device = device,
         pickFiles = { picker.launch(arrayOf("*/*")) },
-        openTouchpad = onOpenTouchpad,
+        openRemoteInput = onOpenRemoteInput,
         toast = { Toast.makeText(context, it, Toast.LENGTH_SHORT).show() },
     )
     val visible = actions.filter { it.plugin in enabled && device.canReceive(it.type) }

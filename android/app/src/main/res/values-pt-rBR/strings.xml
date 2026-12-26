@@ -75,7 +75,6 @@
     <!-- Cartões -->
     <string name="card_media">Mídia</string>
     <string name="card_gallery">Galeria do PC</string>
-    <string name="card_touchpad">Touchpad</string>
     <string name="card_commands">Comandos</string>
     <string name="card_volume">Volume do PC</string>
     <string name="card_permissions">Falta permitir</string>
@@ -170,7 +169,6 @@
     <string name="gallery_download_failed">Não deu para baixar de \"%1$s\". Tente de novo.</string>
 
     <!-- Touchpad -->
-    <string name="touchpad_hint">Arraste para mover. Dois dedos para rolar.</string>
     <string name="touchpad_type">Digite aqui para escrever no PC</string>
     <string name="touchpad_keyboard">Teclado</string>
     <string name="mouse_left">Esquerdo</string>
@@ -184,6 +182,27 @@
     <string name="key_up">↑</string>
     <string name="key_down">↓</string>
     <string name="key_right">→</string>
+    <string name="remote_input_title">Controle remoto</string>
+    <string name="remote_input_hint">Mova com um dedo. Toque para clicar, dois dedos para rolar ou clicar com o botão direito, segure para arrastar.</string>
+    <string name="remote_input_dragging">Arrastando. Solte o dedo para largar.</string>
+    <string name="remote_input_blocked">Ligue o controle remoto deste celular no computador.</string>
+    <string name="remote_input_tuning">Sensibilidade</string>
+    <string name="remote_input_pointer_speed">Velocidade do ponteiro</string>
+    <string name="remote_input_acceleration">Aceleração do ponteiro</string>
+    <string name="remote_input_acceleration_hint">Com o dedo mais rápido, o ponteiro vai mais longe.</string>
+    <string name="remote_input_scroll_speed">Velocidade da rolagem</string>
+    <string name="remote_input_reverse_scroll">Inverter a rolagem</string>
+    <string name="remote_input_reverse_scroll_hint">O conteúdo anda contra os dedos, como a roda do mouse.</string>
+    <string name="remote_input_reset">Restaurar</string>
+    <string name="key_delete">Delete</string>
+    <string name="key_home">Home</string>
+    <string name="key_end">End</string>
+    <string name="key_page_up">PgUp</string>
+    <string name="key_page_down">PgDn</string>
+    <string name="modifier_ctrl">Ctrl</string>
+    <string name="modifier_alt">Alt</string>
+    <string name="modifier_shift">Shift</string>
+    <string name="modifier_super">Super</string>
 
     <!-- Comandos e volume -->
     <string name="commands_empty">Nenhum comando configurado no PC.</string>

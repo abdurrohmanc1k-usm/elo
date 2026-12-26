@@ -17,7 +17,7 @@ sealed interface Route {
 
     data class Gallery(val deviceId: String) : Route
 
-    data class Touchpad(val deviceId: String) : Route
+    data class RemoteInput(val deviceId: String) : Route
 
     data class Commands(val deviceId: String) : Route
 

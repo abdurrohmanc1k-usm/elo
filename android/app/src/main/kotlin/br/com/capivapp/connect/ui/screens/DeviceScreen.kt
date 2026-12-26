@@ -92,7 +92,7 @@ private fun DeviceHeader(device: DeviceSnapshot, nav: Navigator) {
         }
         QuickActions(
             device,
-            onOpenTouchpad = { nav.open(Route.Touchpad(device.id)) },
+            onOpenRemoteInput = { nav.open(Route.RemoteInput(device.id)) },
             container = MaterialTheme.colorScheme.secondaryContainer,
             content = MaterialTheme.colorScheme.onSecondaryContainer,
             modifier = Modifier.padding(top = 8.dp),
