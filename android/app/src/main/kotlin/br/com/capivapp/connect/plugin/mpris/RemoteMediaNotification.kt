@@ -8,6 +8,8 @@ import android.graphics.drawable.Icon
 import android.media.MediaMetadata
 import android.media.session.MediaSession
 import android.media.session.PlaybackState
+import android.os.Handler
+import android.os.Looper
 import br.com.capivapp.connect.Elo
 import br.com.capivapp.connect.R
 import br.com.capivapp.connect.core.NotificationChannels
@@ -39,18 +41,22 @@ class RemoteMediaNotification(private val context: Context, private val plugin: 
         sessions.remove(deviceId)?.release()
     }
 
+    // update() runs on a coroutine worker thread, which has no Looper. Without an explicit handler,
+    // MediaSession.setCallback builds one from the calling thread's Looper and crashes (NPE in Handler).
     private fun createSession(deviceId: String) = MediaSession(context, "elo-$deviceId").apply {
-        setCallback(object : MediaSession.Callback() {
-            override fun onPlay() = send(deviceId, "Play")
-            override fun onPause() = send(deviceId, "Pause")
-            override fun onSkipToNext() = send(deviceId, "Next")
-            override fun onSkipToPrevious() = send(deviceId, "Previous")
-            override fun onStop() = send(deviceId, "Stop")
-            override fun onSeekTo(pos: Long) {
-                val player = plugin.media[deviceId]?.active ?: return
-                plugin.seekTo(deviceId, player.name, pos)
-            }
-        })
+        setCallback(mediaCallback(deviceId), Handler(Looper.getMainLooper()))
+    }
+
+    private fun mediaCallback(deviceId: String) = object : MediaSession.Callback() {
+        override fun onPlay() = send(deviceId, "Play")
+        override fun onPause() = send(deviceId, "Pause")
+        override fun onSkipToNext() = send(deviceId, "Next")
+        override fun onSkipToPrevious() = send(deviceId, "Previous")
+        override fun onStop() = send(deviceId, "Stop")
+        override fun onSeekTo(pos: Long) {
+            val player = plugin.media[deviceId]?.active ?: return
+            plugin.seekTo(deviceId, player.name, pos)
+        }
     }
 
     private fun send(deviceId: String, action: String) {

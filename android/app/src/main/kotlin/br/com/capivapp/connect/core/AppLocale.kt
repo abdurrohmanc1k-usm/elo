@@ -5,6 +5,7 @@ import android.app.LocaleManager
 import android.content.Context
 import android.os.Build
 import android.os.LocaleList
+import androidx.annotation.RequiresApi
 import androidx.core.content.edit
 import java.util.Locale
 
@@ -47,6 +48,7 @@ object AppLocale {
         return base.createConfigurationContext(config)
     }
 
+    @RequiresApi(Build.VERSION_CODES.TIRAMISU)
     private fun setSystem(context: Context, tag: String) {
         val locales = if (tag == SYSTEM) LocaleList.getEmptyLocaleList() else LocaleList.forLanguageTags(tag)
         context.getSystemService(LocaleManager::class.java).applicationLocales = locales
