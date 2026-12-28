@@ -1,0 +1,288 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="ru">
+<resources>
+    <string name="app_name">CapivaConnect</string>
+
+    <!-- Actions -->
+    <string name="action_accept">Принять</string>
+    <string name="action_allow">Разрешить</string>
+    <string name="action_back">Назад</string>
+    <string name="action_cancel">Отмена</string>
+    <string name="action_close">Закрыть</string>
+    <string name="action_continue">Продолжить</string>
+    <string name="action_download">Скачать</string>
+    <string name="action_more">Дополнительные параметры</string>
+    <string name="action_not_now">Не сейчас</string>
+    <string name="action_open_commands">Показать команды</string>
+    <string name="action_open_controls">Открыть элементы управления</string>
+    <string name="action_open_gallery">Просмотр фото с ПК</string>
+    <string name="action_open_volume">Регулировка громкости</string>
+    <string name="action_pair">Установить сопряжение</string>
+    <string name="action_ping">Отправить пинг</string>
+    <string name="action_refresh">Поиск устройств</string>
+    <string name="action_reject">Отклонить</string>
+    <string name="action_reply">Ответить</string>
+    <string name="action_save">Сохранить</string>
+    <string name="action_search_again">Искать снова</string>
+    <string name="quick_clipboard">Копировать на ПК</string>
+    <string name="quick_ring">Звонок</string>
+    <string name="ring_sent">ПК зазвонит</string>
+    <string name="action_start">Начать</string>
+    <string name="action_send_files">Отправить файл</string>
+    <string name="action_stop">Остановить</string>
+    <string name="action_unpair">Разорвать сопряжение</string>
+
+    <!-- Notification channels -->
+    <string name="channel_service">Фоновое подключение</string>
+    <string name="channel_pairing">Запросы на сопряжение</string>
+    <string name="channel_transfers">Файлы и ссылки</string>
+    <string name="channel_messages">Оповещения</string>
+    <string name="channel_pc_notifications">Уведомления ПК</string>
+    <string name="channel_find_my_phone">Найти телефон</string>
+    <string name="channel_media">Мультимедиа ПК</string>
+    <string name="channel_requests">Запросы с ПК</string>
+
+    <!-- Device list -->
+    <string name="devices_nearby">Рядом</string>
+    <string name="devices_empty_title">Устройства не найдены</string>
+    <string name="devices_empty_text">Откройте CapivaConnect или KDE Connect на компьютере в той же сети Wi-Fi.</string>
+    <string name="status_available">Готов к сопряжению</string>
+    <string name="status_connected">Подключено</string>
+    <string name="status_out_of_reach">Вне зоны действия</string>
+    <string name="status_pairing">Сопряжение</string>
+    <string name="status_wants_to_pair">Хочет установить сопряжение</string>
+    <string name="device_gone">Это устройство больше не находится рядом.</string>
+    <string name="device_out_of_reach">Вне зоны действия. Включите компьютер в той же сети Wi-Fi.</string>
+    <string name="banner_notifications">Разрешите уведомления, чтобы видеть запросы на сопряжение и полученные файлы.</string>
+
+    <!-- Pairing -->
+    <string name="pair_card_title">Сопряжение</string>
+    <string name="pair_card_text">Установите сопряжение, чтобы обмениваться файлами, мультимедиа и уведомлениями с этим устройством.</string>
+    <string name="pair_dialog_text">Убедитесь, что код одинаков на обоих устройствах.</string>
+    <string name="pair_waiting">Примите запрос на другом устройстве. Код должен быть таким:</string>
+    <string name="pair_request_title">Установить сопряжение с «%1$s»?</string>
+    <string name="pair_request_code">Код: %1$s</string>
+    <string name="pair_request_text">Нажмите, чтобы увидеть код.</string>
+    <string name="pair_outgoing_title">Сопряжение с «%1$s»</string>
+    <string name="pair_done">Сопряжение с «%1$s» установлено.</string>
+    <string name="pair_rejected">Сопряжение отклонено: «%1$s».</string>
+    <string name="pair_timeout">Запрос к «%1$s» истёк. Повторите попытку.</string>
+    <string name="pair_unpaired_by_peer">Сопряжение с «%1$s» разорвано.</string>
+    <string name="pair_unreachable">«%1$s» не отвечает. Повторите попытку.</string>
+    <string name="pair_clock_skew">Часы на «%1$s» отличаются от часов на этом устройстве. Исправьте время и повторите попытку.</string>
+
+    <!-- Cards -->
+    <string name="card_media">Мультимедиа</string>
+    <string name="card_gallery">Галерея ПК</string>
+    <string name="card_commands">Команды</string>
+    <string name="card_volume">Громкость ПК</string>
+    <string name="card_permissions">Нужны разрешения</string>
+    <string name="battery_level">%1$d%%</string>
+
+    <!-- Permissions -->
+    <string name="permission_title">Разрешение</string>
+    <string name="permission_notifications">CapivaConnect использует уведомления для запросов на сопряжение и полученных файлов.</string>
+    <string name="permission_notification_access">Чтобы показывать уведомления этого телефона на ПК, включите CapivaConnect на следующем экране.</string>
+    <string name="permission_media_access">Чтобы управлять музыкой и видео этого телефона с ПК, включите CapivaConnect на следующем экране.</string>
+    <string name="permission_sms">Чтобы читать и отправлять SMS с ПК, разрешите доступ к сообщениям и контактам.</string>
+    <string name="permission_calls">Чтобы сообщать ПК о звонках с именем звонящего, а также отвечать на звонки и совершать их оттуда, разрешите доступ к телефону, журналу вызовов и контактам.</string>
+    <string name="permission_gallery">Чтобы ПК мог видеть ваши фото и видео, разрешите доступ к галерее.</string>
+    <string name="permission_signal">Чтобы показывать на ПК уровень сигнала оператора, разрешите доступ к телефону.</string>
+    <string name="permission_camera">Чтобы использовать телефон как веб-камеру, разрешите доступ к камере.</string>
+    <string name="gate_notifications">Уведомления на ПК</string>
+    <string name="gate_media">Мультимедиа телефона на ПК</string>
+    <string name="gate_sms">Сообщения на ПК</string>
+    <string name="gate_calls">Звонки на ПК</string>
+    <string name="gate_gallery">Фото на ПК</string>
+    <string name="gate_signal">Сигнал оператора</string>
+
+    <!-- First use -->
+    <string name="welcome_title">Добро пожаловать в CapivaConnect</string>
+    <string name="welcome_text">Разрешите то, чем хотите пользоваться на ПК. Позже это можно изменить.</string>
+    <string name="welcome_sms">Читайте SMS и отвечайте на них с ПК.</string>
+    <string name="welcome_calls">Смотрите, кто звонит, отвечайте на звонки и совершайте их с ПК.</string>
+    <string name="welcome_notifications">Оповещения</string>
+    <string name="welcome_notifications_text">Сопряжение и полученные файлы.</string>
+    <string name="welcome_granted">Разрешено</string>
+
+    <!-- Media -->
+    <string name="media_nothing_playing">Ничего не играет</string>
+    <string name="media_no_players">На ПК не открыт ни один плеер.</string>
+    <string name="media_play">Воспроизвести</string>
+    <string name="media_pause">Пауза</string>
+    <string name="media_play_pause">Воспроизведение или пауза</string>
+    <string name="media_previous">Предыдущий</string>
+    <string name="media_next">Следующий</string>
+    <string name="media_volume">Громкость</string>
+
+    <!-- Share -->
+    <string name="share_pick_device">Отправить на</string>
+    <string name="share_no_devices">Нет подключённых устройств с сопряжением.</string>
+    <string name="share_sending_to">Отправка на «%1$s»</string>
+    <string name="share_started">Отправка</string>
+    <string name="share_sending">Отправка %1$d из %2$d на «%3$s»</string>
+    <plurals name="share_sent">
+        <item quantity="one">Отправлен %1$d файл на «%2$s»</item>
+        <item quantity="few">Отправлено %1$d файла на «%2$s»</item>
+        <item quantity="many">Отправлено %1$d файлов на «%2$s»</item>
+        <item quantity="other">Отправлено %1$d файла на «%2$s»</item>
+    </plurals>
+    <string name="share_send_failed">Некоторые файлы не дошли до «%1$s». Повторите попытку.</string>
+    <plurals name="share_receiving">
+        <item quantity="one">Получение %1$d файла от «%2$s»</item>
+        <item quantity="few">Получение %1$d файлов от «%2$s»</item>
+        <item quantity="many">Получение %1$d файлов от «%2$s»</item>
+        <item quantity="other">Получение %1$d файлов от «%2$s»</item>
+    </plurals>
+    <plurals name="share_received">
+        <item quantity="one">Получен %1$d файл от «%2$s»</item>
+        <item quantity="few">Получено %1$d файла от «%2$s»</item>
+        <item quantity="many">Получено %1$d файлов от «%2$s»</item>
+        <item quantity="other">Получено %1$d файла от «%2$s»</item>
+    </plurals>
+    <string name="share_failed">Не удалось получить данные от «%1$s». Попросите отправить снова.</string>
+    <string name="share_saved_in">Сохранено в Downloads/CapivaConnect</string>
+    <string name="share_url_title">Ссылка от «%1$s»</string>
+    <string name="share_text_title">Текст от «%1$s» скопирован</string>
+    <string name="share_target_label">Отправить на ПК</string>
+
+    <!-- Clipboard -->
+    <string name="clipboard_sent">Буфер обмена отправлен</string>
+    <string name="clipboard_empty">Буфер обмена пуст</string>
+    <string name="clipboard_tile">Отправить буфер обмена</string>
+
+    <!-- PC notifications -->
+    <string name="pc_notification_subtext">%1$s на %2$s</string>
+    <string name="reply_sent">Ответ отправлен</string>
+    <string name="unknown_sender">Неизвестно</string>
+    <string name="ping_received">Пинг</string>
+
+    <!-- Find -->
+    <string name="findmyphone_title">Поиск телефона</string>
+    <string name="findmyphone_text">«%1$s» звонит на этом телефоне. Нажмите, чтобы остановить.</string>
+    <string name="findmyphone_found">Нашёлся!</string>
+
+    <!-- Gallery -->
+    <string name="gallery_card_text">Просматривайте и скачивайте фото с компьютера.</string>
+    <string name="gallery_all">Все</string>
+    <string name="gallery_empty">Здесь нет фото.</string>
+    <string name="gallery_downloading">Скачивание</string>
+    <string name="gallery_downloaded">Сохранено в Downloads/CapivaConnect: %1$s</string>
+    <string name="gallery_download_failed">Не удалось скачать с «%1$s». Повторите попытку.</string>
+
+    <!-- Touchpad -->
+    <string name="touchpad_type">Печатайте здесь, чтобы писать на ПК</string>
+    <string name="touchpad_keyboard">Клавиатура</string>
+    <string name="mouse_left">Левая</string>
+    <string name="mouse_middle">Средняя</string>
+    <string name="mouse_right">Правая</string>
+    <string name="key_enter">Enter</string>
+    <string name="key_backspace">Backspace</string>
+    <string name="key_escape">Esc</string>
+    <string name="key_tab">Tab</string>
+    <string name="key_left">←</string>
+    <string name="key_up">↑</string>
+    <string name="key_down">↓</string>
+    <string name="key_right">→</string>
+    <string name="remote_input_title">Удалённый ввод</string>
+    <string name="remote_input_hint">Двигайте одним пальцем. Коснитесь для щелчка, двумя пальцами для прокрутки или правого щелчка, удерживайте для перетаскивания.</string>
+    <string name="remote_input_dragging">Перетаскивание. Поднимите палец, чтобы отпустить.</string>
+    <string name="remote_input_blocked">Включите удалённое управление для этого телефона на компьютере.</string>
+    <string name="remote_input_tuning">Чувствительность</string>
+    <string name="remote_input_pointer_speed">Скорость указателя</string>
+    <string name="remote_input_acceleration">Ускорение указателя</string>
+    <string name="remote_input_acceleration_hint">Чем быстрее палец, тем дальше сдвигается указатель.</string>
+    <string name="remote_input_scroll_speed">Скорость прокрутки</string>
+    <string name="remote_input_reverse_scroll">Обратная прокрутка</string>
+    <string name="remote_input_reverse_scroll_hint">Содержимое движется против пальцев, как при вращении колеса мыши.</string>
+    <string name="remote_input_reset">Сбросить</string>
+    <string name="key_delete">Delete</string>
+    <string name="key_home">Home</string>
+    <string name="key_end">End</string>
+    <string name="key_page_up">PgUp</string>
+    <string name="key_page_down">PgDn</string>
+    <string name="modifier_ctrl">Ctrl</string>
+    <string name="modifier_alt">Alt</string>
+    <string name="modifier_shift">Shift</string>
+    <string name="modifier_super">Super</string>
+
+    <!-- Commands and volume -->
+    <string name="commands_empty">На ПК не настроено ни одной команды.</string>
+    <string name="volume_empty">Звуковые выходы не найдены.</string>
+    <string name="volume_mute">Отключить звук</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Настройки</string>
+    <string name="settings_functions">Функции</string>
+    <string name="settings_device_name">Имя этого телефона</string>
+    <string name="settings_device_id">ID: %1$s</string>
+
+    <!-- Plugins -->
+    <string name="plugin_battery">Батарея</string>
+    <string name="plugin_battery_description">Показывает заряд батареи ПК и отправляет заряд этого телефона.</string>
+    <string name="plugin_clipboard">Буфер обмена</string>
+    <string name="plugin_clipboard_description">Копируйте на одном устройстве и вставляйте на другом.</string>
+    <string name="plugin_share">Обмен</string>
+    <string name="plugin_share_description">Файлы, ссылки и текст в обе стороны.</string>
+    <string name="plugin_notifications">Уведомления на ПК</string>
+    <string name="plugin_notifications_description">Показывает уведомления этого телефона на ПК, с возможностью ответа.</string>
+    <string name="plugin_pc_notifications">Уведомления ПК</string>
+    <string name="plugin_pc_notifications_description">Показывает уведомления ПК на этом телефоне.</string>
+    <string name="plugin_mpris_remote">Управление мультимедиа</string>
+    <string name="plugin_mpris_remote_description">Управляйте музыкой и видео на ПК.</string>
+    <string name="plugin_mpris_receiver">Мультимедиа телефона</string>
+    <string name="plugin_mpris_receiver_description">ПК управляет музыкой и видео на этом телефоне.</string>
+    <string name="plugin_telephony">Звонки</string>
+    <string name="plugin_telephony_description">Сообщает ПК о звонках и позволяет отвечать на них там.</string>
+    <string name="plugin_sms">Сообщения</string>
+    <string name="plugin_sms_description">Читайте и отправляйте SMS с ПК.</string>
+    <string name="plugin_gallery_server">Фото на ПК</string>
+    <string name="plugin_gallery_server_description">ПК видит и скачивает фото и видео с этого телефона.</string>
+    <string name="plugin_gallery_browser">Галерея ПК</string>
+    <string name="plugin_gallery_browser_description">Просматривайте и скачивайте фото с ПК.</string>
+    <string name="plugin_findmyphone">Поиск</string>
+    <string name="plugin_findmyphone_description">Заставьте телефон или ПК громко зазвонить.</string>
+    <string name="plugin_mousepad">Тачпад и клавиатура</string>
+    <string name="plugin_mousepad_description">Используйте телефон как мышь и клавиатуру для ПК.</string>
+    <string name="plugin_runcommand">Команды</string>
+    <string name="plugin_runcommand_description">Запускайте команды, настроенные на ПК.</string>
+    <string name="plugin_systemvolume">Громкость ПК</string>
+    <string name="plugin_systemvolume_description">Регулируйте громкость каждого звукового выхода на ПК.</string>
+    <string name="plugin_connectivity">Сигнал оператора</string>
+    <string name="plugin_connectivity_description">Показывает уровень сигнала телефона на ПК.</string>
+    <string name="plugin_ping">Пинг</string>
+    <string name="plugin_ping_description">Отправьте быстрое оповещение, чтобы проверить соединение.</string>
+    <string name="plugin_camera">Веб-камера</string>
+    <string name="plugin_camera_description">Используйте камеру телефона как веб-камеру для ПК.</string>
+    <string name="plugin_screen">Зеркалирование экрана</string>
+    <string name="plugin_screen_description">Показывайте экран телефона на ПК и управляйте им оттуда.</string>
+
+    <!-- Camera -->
+    <string name="camera_request_title">«%1$s» хочет использовать камеру</string>
+    <string name="camera_request_text">Нажмите, чтобы начать трансляцию.</string>
+    <string name="camera_streaming_title">Камеру использует ПК</string>
+    <string name="camera_streaming_text">Трансляция на «%1$s»</string>
+    <string name="camera_no_request">Сейчас нет запросов на камеру.</string>
+    <string name="camera_start">Начать</string>
+
+    <!-- Screen -->
+    <string name="screen_request_title">«%1$s» хочет видеть экран</string>
+    <string name="screen_request_text">Нажмите, чтобы разрешить зеркалирование.</string>
+    <string name="screen_streaming_title">Экран отображается на ПК</string>
+    <string name="screen_streaming_text">Трансляция на «%1$s»</string>
+    <string name="screen_input_hint">Чтобы управлять с ПК, включите CapivaConnect в разделе «Специальные возможности».</string>
+    <string name="accessibility_description">Позволяет ПК нажимать на экран и вводить текст на этом телефоне во время зеркалирования.</string>
+    <string name="gate_screen_control">Управление экраном с ПК</string>
+    <string name="permission_screen_control">CapivaConnect использует службу специальных возможностей Android, чтобы сопряжённый компьютер мог нажимать, проводить пальцем и вводить текст на этом телефоне, пока вы транслируете экран.\n\nОна только находит поле ввода в фокусе, чтобы вводить в него текст. Ничего из того, что показано на экране, она не сохраняет и не отправляет.\n\nЧтобы согласиться, включите CapivaConnect на следующем экране.</string>
+    <string name="settings_service_notification">Уведомление службы</string>
+    <string name="settings_service_notification_description">Отключите, чтобы скрыть его. CapivaConnect останется подключённым к компьютеру.</string>
+    <string name="action_disable">Отключить</string>
+    <string name="share_copy_label">Копировать на компьютере</string>
+    <string name="clipboard_copied_pc">Скопировано на компьютере</string>
+    <string name="clipboard_copy_failed">Не удалось скопировать. Проверьте, что компьютер подключён.</string>
+    <string name="settings_language">Язык</string>
+    <string name="language_system">Как в системе</string>
+    <string name="language_english">English</string>
+    <string name="language_portuguese">Português</string>
+    <string name="language_russian">Русский</string>
+</resources>
