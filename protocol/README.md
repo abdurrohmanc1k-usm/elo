@@ -181,6 +181,39 @@ também poderia ver a tela do LineageOS para PCs.
 Na galeria, `kdeconnect.elo.gallery.thumbnail` **sem payload** e com `missing: true` quer dizer que não
 há miniatura para o item (vídeo sem prévia, arquivo ilegível): o pedido não fica pendurado.
 
+### Ponto de acesso instantâneo: `kdeconnect.elo.hotspot.*`
+
+O PC sem internet entra no ponto de acesso do celular. Implementado no LineageOS para PCs
+(CapivaConnect, `plugin/hotspot`) e no app Android 0.4.0 (`plugin/hotspot`).
+
+| Tipo | Sentido | Corpo |
+| --- | --- | --- |
+| `kdeconnect.elo.hotspot.request` | PC → celular | `{start: true}` (quero o ponto de acesso) ou `{stop: true}` (não preciso mais) |
+| `kdeconnect.elo.hotspot` | celular → PC | `{state: "ready", ssid, password, security: "wpa2" \| "wpa3" \| "open"}`, `{state: "waiting"}` (a pessoa foi avisada para ligar; `ready` vem quando ligar), `{state: "unavailable", reason: "not_set_up"}` (nome e senha não digitados no app) ou `{state: "off"}` (o ponto de acesso desligou: o PC sai da rede) |
+
+**Por que o celular não liga o ponto de acesso sozinho:** um app da Play não consegue. O
+`TetheringManager.startTethering` exige TETHER_PRIVILEGED; até o Android 15 um app com "Alterar
+configurações do sistema" passava quando a operadora não exige verificação, mas pela API de sistema
+(oculta), e a partir do Android 16 só o dono do aparelho ou apps da operadora. O nome e a senha do
+ponto de acesso também não são legíveis (`getSoftApConfiguration` pede NETWORK_SETTINGS). O
+`LocalOnlyHotspot` qualquer app abre e entrega o nome e a senha, mas é uma rede **só local, sem
+internet**: não serve para o PC navegar.
+
+**No celular:** a pessoa digita uma vez, nas Configurações do app, o nome, a senha e a segurança do
+ponto de acesso. Com o pedido: sem nome e senha, `unavailable` e uma notificação que abre as
+Configurações; ponto de acesso ligado, `ready` na hora; desligado, `waiting` e uma notificação que abre
+as configurações do ponto de acesso (`android.settings.TETHER_SETTINGS`, ou as de rede), com "Está
+ligado". O aviso do sistema `android.net.wifi.WIFI_AP_STATE_CHANGED` (protegido, com
+ACCESS_WIFI_STATE desde o 12L; só o modo 1, de ponto de acesso, conta; o `LocalOnlyHotspot` de outro
+app não) manda `ready` a quem espera quando liga e `off` aos PCs quando desliga.
+
+**No PC:** chave por celular nas configurações, desligada por padrão. Sem rede validada por 15 s,
+oferece "Sem internet. Conectar por <celular>?" com a bateria e o sinal do celular (os últimos vistos).
+O celular ao alcance é perguntado; o nome e a senha ficam guardados no registro do pareamento, então
+um celular fora de alcance (sem rede em comum, o caso comum de um PC sem internet) entra com os da
+última vez, depois que a pessoa liga o ponto de acesso. A rede entra como medida, e é esquecida em
+Desconectar, quando o Wi-Fi sai dela, com `off` ou quando a chave desliga.
+
 ### Área de transferência com arquivos e imagens: `kdeconnect.elo.clipboard.file`
 
 Complementa o `kdeconnect.clipboard` da base, que só leva texto. Copiou uma imagem ou um arquivo
