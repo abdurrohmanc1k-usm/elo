@@ -45,6 +45,10 @@
             <action android:name="android.intent.action.MAIN" />
             <category android:name="android.intent.category.LAUNCHER" />
         </intent>
+        <!-- Ponto de acesso instantâneo: a notificação abre as configurações do ponto de acesso. -->
+        <intent>
+            <action android:name="android.settings.TETHER_SETTINGS" />
+        </intent>
     </queries>
 
     <application
@@ -202,5 +206,6 @@
         <receiver android:name=".device.PairingActionReceiver" android:exported="false" />
         <receiver android:name=".plugin.notifications.PcNotificationActionReceiver" android:exported="false" />
         <receiver android:name=".plugin.mpris.RemoteMediaActionReceiver" android:exported="false" />
+        <receiver android:name=".plugin.hotspot.HotspotActionReceiver" android:exported="false" />
     </application>
 </manifest>

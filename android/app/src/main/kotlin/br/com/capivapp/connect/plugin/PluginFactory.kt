@@ -8,6 +8,7 @@ import br.com.capivapp.connect.plugin.connectivity.ConnectivityReportPlugin
 import br.com.capivapp.connect.plugin.findmyphone.FindMyPhonePlugin
 import br.com.capivapp.connect.plugin.gallery.GalleryBrowserPlugin
 import br.com.capivapp.connect.plugin.gallery.GalleryServerPlugin
+import br.com.capivapp.connect.plugin.hotspot.HotspotPlugin
 import br.com.capivapp.connect.plugin.mousepad.MousePadPlugin
 import br.com.capivapp.connect.plugin.mpris.MprisReceiverPlugin
 import br.com.capivapp.connect.plugin.mpris.MprisRemotePlugin
@@ -41,6 +42,7 @@ object PluginFactory {
         RunCommandPlugin(),
         SystemVolumePlugin(),
         ConnectivityReportPlugin(context),
+        HotspotPlugin(context),
         CameraPlugin(context),
         ScreenPlugin(context),
         ScreenViewerPlugin(),

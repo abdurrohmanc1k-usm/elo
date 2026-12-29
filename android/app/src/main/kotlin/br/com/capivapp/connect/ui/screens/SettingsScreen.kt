@@ -47,6 +47,7 @@ fun SettingsScreen(nav: Navigator) {
             item { DeviceNameField() }
             item { LanguageRow() }
             item { ServiceNotificationRow() }
+            item { HotspotSection() }
             item { SectionTitle(stringResource(R.string.settings_functions)) }
             items(Elo.plugins.all, key = { it.key }) { plugin ->
                 ListItem(

@@ -58,6 +58,7 @@ class MainActivity : ComponentActivity() {
 
     private fun routesFor(intent: Intent?): List<Route> {
         if (!Elo.onboarding.isDone) return listOf(Route.Welcome)
+        if (intent?.getStringExtra(EXTRA_SCREEN) == SCREEN_SETTINGS) return listOf(Route.Devices, Route.Settings)
         val deviceId = intent?.getStringExtra(EXTRA_DEVICE) ?: return listOf(Route.Devices)
         val base = listOf(Route.Devices, Route.Device(deviceId))
         return if (intent.getStringExtra(EXTRA_SCREEN) == SCREEN_MEDIA) base + Route.Media(deviceId) else base
@@ -67,6 +68,7 @@ class MainActivity : ComponentActivity() {
         private const val EXTRA_DEVICE = "device"
         private const val EXTRA_SCREEN = "screen"
         private const val SCREEN_MEDIA = "media"
+        private const val SCREEN_SETTINGS = "settings"
 
         fun openDevice(context: Context, deviceId: String): Intent =
             Intent(context, MainActivity::class.java)
@@ -74,6 +76,12 @@ class MainActivity : ComponentActivity() {
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP)
 
         fun openMedia(context: Context, deviceId: String): Intent = openDevice(context, deviceId).putExtra(EXTRA_SCREEN, SCREEN_MEDIA)
+
+        /** As Configurações do app (o ponto de acesso, por exemplo). */
+        fun openSettings(context: Context): Intent =
+            Intent(context, MainActivity::class.java)
+                .putExtra(EXTRA_SCREEN, SCREEN_SETTINGS)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP)
     }
 }
 
