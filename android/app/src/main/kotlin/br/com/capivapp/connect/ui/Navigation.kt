@@ -19,6 +19,8 @@ sealed interface Route {
 
     data class RemoteInput(val deviceId: String) : Route
 
+    data class ScreenView(val deviceId: String) : Route
+
     data class Commands(val deviceId: String) : Route
 
     data class Volume(val deviceId: String) : Route

@@ -27,6 +27,7 @@ import br.com.capivapp.connect.ui.screens.GalleryScreen
 import br.com.capivapp.connect.ui.screens.MediaScreen
 import br.com.capivapp.connect.ui.screens.SettingsScreen
 import br.com.capivapp.connect.ui.screens.RemoteInputScreen
+import br.com.capivapp.connect.ui.screens.ScreenViewScreen
 import br.com.capivapp.connect.ui.screens.VolumeScreen
 import br.com.capivapp.connect.ui.screens.WelcomeScreen
 
@@ -101,6 +102,7 @@ private fun Screen(nav: Navigator, route: Route) {
         is Route.Media -> MediaScreen(nav, route.deviceId)
         is Route.Gallery -> GalleryScreen(nav, route.deviceId)
         is Route.RemoteInput -> RemoteInputScreen(nav, route.deviceId)
+        is Route.ScreenView -> ScreenViewScreen(nav, route.deviceId)
         is Route.Commands -> CommandsScreen(nav, route.deviceId)
         is Route.Volume -> VolumeScreen(nav, route.deviceId)
     }

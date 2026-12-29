@@ -102,7 +102,7 @@ fun DevicesScreen(nav: Navigator) {
                 DeviceHero(
                     device,
                     onOpen = { nav.open(Route.Device(device.id)) },
-                    onOpenRemoteInput = { nav.open(Route.RemoteInput(device.id)) },
+                    onNavigate = nav::open,
                     modifier = Modifier.animateItem(),
                 )
             }

@@ -82,6 +82,7 @@ import br.com.capivapp.connect.ui.Navigator
 fun RemoteInputScreen(nav: Navigator, deviceId: String) {
     val plugin = Elo.plugins.get<MousePadPlugin>()
     val ready by plugin.keyboardReady.state.collectAsStateWithLifecycle()
+    val refusals by plugin.refusals.state.collectAsStateWithLifecycle()
     var isKeyboardOpen by remember { mutableStateOf(false) }
     var isTuningOpen by remember { mutableStateOf(false) }
     Scaffold(
@@ -98,7 +99,7 @@ fun RemoteInputScreen(nav: Navigator, deviceId: String) {
             Modifier.fillMaxSize().padding(padding).imePadding().navigationBarsPadding().padding(horizontal = 16.dp, vertical = 8.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            if (ready[deviceId] == false) BlockedBanner()
+            if (ready[deviceId] == false) BlockedBanner(refusals[deviceId].orEmpty())
             TouchArea(Modifier.weight(1f), plugin, deviceId)
             MouseButtons(plugin, deviceId)
             AnimatedVisibility(isKeyboardOpen) { RemoteKeyboard(plugin, deviceId) }
@@ -107,19 +108,24 @@ fun RemoteInputScreen(nav: Navigator, deviceId: String) {
     if (isTuningOpen) TuningSheet(plugin, onDismiss = { isTuningOpen = false })
 }
 
+/** Texto do aviso por motivo da recusa; sem motivo (versões antigas do PC), o do controle desligado. */
+private val blockedTexts = mapOf(REFUSAL_LOCKED to R.string.remote_input_locked)
+
+private const val REFUSAL_LOCKED = "locked"
+
 /** O PC disse que não aceita a entrada deste celular. */
 @Composable
-private fun BlockedBanner() {
+internal fun BlockedBanner(reason: String) {
     Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.tertiaryContainer)) {
         Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             Icon(Icons.Rounded.LockPerson, contentDescription = null, tint = MaterialTheme.colorScheme.onTertiaryContainer)
-            Text(stringResource(R.string.remote_input_blocked), color = MaterialTheme.colorScheme.onTertiaryContainer, style = MaterialTheme.typography.bodyMedium)
+            Text(stringResource(blockedTexts[reason] ?: R.string.remote_input_blocked), color = MaterialTheme.colorScheme.onTertiaryContainer, style = MaterialTheme.typography.bodyMedium)
         }
     }
 }
 
 /** Cada gesto vira um pacote; a sensibilidade escolhida vale na hora. */
-private class TouchpadSender(
+internal class TouchpadSender(
     private val plugin: MousePadPlugin,
     private val deviceId: String,
     private val haptics: HapticFeedback,
@@ -203,7 +209,7 @@ private fun MouseButtons(plugin: MousePadPlugin, deviceId: String) {
  * para a próxima tecla (Ctrl e depois C copia) e se soltam sozinhos.
  */
 @Composable
-private fun RemoteKeyboard(plugin: MousePadPlugin, deviceId: String) {
+internal fun RemoteKeyboard(plugin: MousePadPlugin, deviceId: String) {
     var field by remember { mutableStateOf(TextFieldValue(SENTINEL, TextRange(1))) }
     var modifiers by remember { mutableStateOf(emptySet<KeyModifier>()) }
     val focus = remember { FocusRequester() }

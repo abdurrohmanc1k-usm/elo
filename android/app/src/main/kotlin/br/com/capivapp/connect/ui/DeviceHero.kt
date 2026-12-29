@@ -50,7 +50,7 @@ private val ConnectedGreen = Color(0xFF2E9D5B)
 
 /** Cartão grande do aparelho pareado: ícone, nome, estado, bateria, mídia e ações rápidas. */
 @Composable
-fun DeviceHero(device: DeviceSnapshot, onOpen: () -> Unit, onOpenRemoteInput: () -> Unit, modifier: Modifier = Modifier) {
+fun DeviceHero(device: DeviceSnapshot, onOpen: () -> Unit, onNavigate: (Route) -> Unit, modifier: Modifier = Modifier) {
     val batteries by Elo.plugins.get<BatteryPlugin>().remote.state.collectAsStateWithLifecycle()
     val battery = batteries[device.id]?.takeIf { it.hasBattery }
     Card(
@@ -78,7 +78,7 @@ fun DeviceHero(device: DeviceSnapshot, onOpen: () -> Unit, onOpenRemoteInput: ()
             AnimatedVisibility(device.isReachable, enter = fadeIn() + expandVertically(), exit = fadeOut() + shrinkVertically()) {
                 Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
                     NowPlayingStrip(device)
-                    QuickActions(device, onOpenRemoteInput)
+                    QuickActions(device, onNavigate)
                 }
             }
         }

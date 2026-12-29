@@ -44,10 +44,13 @@ lados fazem com ele:
 | `ctrl`, `alt`, `shift`, `super` | Seguram o modificador em volta de `key` ou `specialKey` (Ctrl+C). |
 | `sendAck` | Quem recebe devolve `kdeconnect.mousepad.echo` com o mesmo corpo e `isAck: true`. |
 
-`kdeconnect.mousepad.keyboardstate {state}` vai do computador para o celular: `true` quando a entrada
-é aceita. O `elod` manda `true` ao conectar. O LineageOS para PCs manda `false` até a pessoa ligar
-"Controle remoto" para aquele celular nas configurações do CapivaConnect (desligado por padrão, por
-celular) e manda de novo quando a chave muda; o celular mostra um aviso enquanto for `false`. Sem o
+`kdeconnect.mousepad.keyboardstate {state, reason?}` vai do computador para o celular: `true` quando a
+entrada é aceita. O `elod` manda `true` ao conectar. O LineageOS para PCs manda `false` até a pessoa
+ligar "Controle remoto" para aquele celular nas configurações do CapivaConnect (desligado por padrão,
+por celular) e manda de novo quando a chave muda. Com `false` vai `reason` (extensão, ignorada por quem
+não conhece): `not_allowed` (chave desligada) ou `locked` (o PC está bloqueado ou com outro usuário na
+frente). O PC manda de novo sempre que o estado muda, inclusive quando chega entrada com o PC
+bloqueado e quando ele é desbloqueado. O celular mostra o aviso do motivo enquanto for `false`. Sem o
 pacote (KDE Connect), o celular não mostra nada.
 
 ## Extensões `kdeconnect.elo.*`
@@ -100,10 +103,11 @@ PipeWire, que navegadores e apps de vídeo enxergam sem módulo de kernel.
 | `kdeconnect.elo.screen` | `{streaming: true, codec: "h264", width, height}` com `payloadSize: -1` |
 | `kdeconnect.elo.screen.input` | `{action: "down" \| "move" \| "up", x, y}` (0 a 1, relativo à tela) ou `{action: "back" \| "home" \| "recents"}` ou `{text}` ou `{action: "key", key: "backspace" \| "enter" \| "tab" \| "escape" \| "left" \| "right" \| "up" \| "down"}` |
 
-### Proposta: a tela do PC no celular (`kdeconnect.elo.screen.*` no sentido inverso)
+### A tela do PC no celular (`kdeconnect.elo.screen.*` no sentido inverso)
 
-Estado: **proposta**, nada implementado. Segunda etapa do controle remoto: ver a tela do LineageOS
-para PCs (ou do GNOME) no celular e controlar com toques. Reaproveita a extensão de tela acima com
+Estado: **implementado** no LineageOS para PCs (CapivaConnect, `plugin/screen`) e no app Android 0.3.0
+(`plugin/screenview`, tela "Ver a tela"). O GNOME ainda não mostra a própria tela. Segunda etapa do
+controle remoto: ver a tela do LineageOS para PCs no celular e controlar com toques. Reaproveita a extensão de tela acima com
 os papéis trocados: quem **vê** manda `screen.request` e `screen.input`, quem **mostra** manda
 `screen`. Como as capacidades são por tipo, os dois papéis convivem nos dois lados; nada muda para
 quem já espelha o celular no PC.
@@ -123,38 +127,48 @@ Acréscimos, todos opcionais e ignorados por quem não conhece:
 
 1. Só para celular pareado **com o controle remoto ligado** (a mesma chave da etapa 1). Senão,
    `screen {streaming: false, reason: "not_allowed"}`.
-2. **Consentimento a cada sessão**: o pedido abre o diálogo de captura do sistema
-   (`MediaProjectionManager.createScreenCaptureIntent`, tela inteira). Com isso vêm de graça o chip de
-   compartilhamento da barra de status, os indicadores de privacidade e o "Parar" do sistema. Ninguém
-   no PC para aceitar = não há sessão.
-3. Captura: `VirtualDisplay` da MediaProjection espelhando a tela em foco (a do cursor), com
-   `VirtualDisplayConfig.setDisplayIdToMirror` (oculta, o app é da plataforma); sem ela, a tela
-   principal. Tamanho pelo `maxSize` (lado maior, dimensões pares).
+2. **Consentimento a cada sessão**: o pedido abre um diálogo do CapivaConnect ("<celular> quer ver
+   esta tela", Permitir, Não permitir e **Lembrar deste celular**). Sem resposta em 1 minuto, Voltar ou
+   toque fora = `denied`. Celular lembrado não pergunta; a chave "Mostrar a tela sem perguntar" nas
+   configurações desfaz. Depois do sim, o próprio app cria a MediaProjection
+   (`IMediaProjectionManager.createProjection`, MANAGE_MEDIA_PROJECTION da assinatura da plataforma),
+   então vêm de graça o chip de compartilhamento da barra de status, o indicador de privacidade e o
+   "Parar" do sistema. Ninguém no PC para aceitar = não há sessão.
+3. Captura: `VirtualDisplay` (espelho automático) da MediaProjection da tela principal, num serviço
+   em primeiro plano do tipo `mediaProjection`. Tamanho pelo `maxSize` (lado maior, lados múltiplos
+   de 8). Espelhar a tela em foco (a do cursor) em vez da principal fica para depois.
 4. Encoder: `MediaCodec` `video/avc` pelo nome `c2.pc.avc.encoder` (VA-API do próprio sistema), com
    `c2.android.avc.encoder` de reserva. Sem quadros B (`KEY_MAX_B_FRAMES 0`), `KEY_LOW_LATENCY`,
    `KEY_PRIORITY 0`, quadro chave a cada 2 s, `KEY_REPEAT_PREVIOUS_FRAME_AFTER` 100 ms (tela parada
    gasta quase nada e quem entra no meio recebe imagem), VBR no `bitrate` pedido. SPS e PPS antes de
-   cada quadro chave, Annex-B.
+   cada quadro chave e um AUD (`00 00 00 01 09 F0`) depois de cada quadro, Annex-B: quem separa pelos
+   códigos de início fecha o quadro assim que ele chega, sem esperar o próximo.
 5. Transporte: o payload `payloadSize: -1` de sempre, um socket TLS **separado** do link de pacotes
    (o PC é o servidor TLS em 1739 a 1764, o celular conecta com o certificado pareado). Fila medida em
    tempo (150 ms): cheia, descarta o que não é quadro chave e pede um quadro chave ao encoder
    (`PARAMETER_KEY_REQUEST_SYNC_FRAME`). TCP basta numa rede local; RTP/UDP só se a medição mostrar
    atraso que a fila não resolve.
 6. Entrada: `screen.input` usa o mouse e o teclado virtuais da etapa 1. `x, y` (0 a 1) viram pixels
-   da tela mostrada; o ponteiro vai até lá com um movimento relativo calculado a partir de
-   `VirtualMouse.getCursorPosition()` (o cursor real aparece e anda), e `down`/`move`/`up` apertam,
-   arrastam e soltam o botão esquerdo. `back`/`home`/`recents` viram as teclas do Android
+   da tela mostrada; o ponteiro vai até lá com movimentos relativos corrigidos pela posição do cursor
+   (`InputManager.getCursorPosition(displayId)`, porque o mouse sem tela associada não sabe a sua): move,
+   espera o cursor parar, aprende a escala da velocidade do ponteiro e corrige, até 5 vezes (o cursor
+   real aparece e anda). `down`/`move`/`up` apertam, arrastam (com a escala aprendida) e soltam o botão
+   esquerdo, com o ponto de soltar corrigido. `back`/`home`/`recents` viram as teclas do Android
    (`KEYCODE_BACK`, `KEYCODE_HOME`, `KEYCODE_RECENT_APPS`); `text` e `key` passam pelo teclado virtual.
-7. Fim da sessão: o celular manda `stop`, desconecta, o PC bloqueia ou troca de usuário, ou a pessoa
-   toca em Parar no chip do sistema ou na notificação de controle remoto. O PC responde
+7. Fim da sessão: o celular manda `stop`, desconecta, o PC bloqueia ou troca de usuário (conferido a
+   cada segundo), o controle remoto daquele celular é desligado, ou a pessoa toca em Parar no chip do
+   sistema ou na notificação "<celular> está vendo esta tela". O PC responde
    `screen {streaming: false, reason}`.
 
-**No celular:** tela "Ver o computador": `SurfaceView` decodificada por `MediaCodec` `video/avc`
-(`KEY_LOW_LATENCY` quando o decoder tem `FEATURE_LowLatency`), unidades NAL separadas pelos códigos de
-início, SPS e PPS com `BUFFER_FLAG_CODEC_CONFIG`, cada quadro mostrado assim que sai (sem relógio de
-apresentação). Dois modos: **toque direto** (toque clica no ponto, toque longo é o botão direito,
-arrastar arrasta, dois dedos rolam, pinça amplia só no celular) e **touchpad** (a etapa 1 por cima da
-imagem). O teclado da etapa 1 vale nos dois.
+**No celular:** ação rápida "Ver a tela", que só aparece quando o PC anuncia que recebe
+`screen.request`. `SurfaceView` decodificada por `MediaCodec` `video/avc` (`KEY_LOW_LATENCY` quando o
+decoder tem `FEATURE_LowLatency`), unidades NAL separadas pelos códigos de início, SPS e PPS com
+`BUFFER_FLAG_CODEC_CONFIG`, as fatias de um quadro juntas num buffer (o quadro fecha no AUD ou na
+primeira fatia do seguinte), cada quadro mostrado assim que sai (sem relógio de apresentação). Dois
+modos: **toque direto** (toque clica no ponto, toque longo é o botão direito, arrastar arrasta, dois
+dedos rolam) e **touchpad** (a etapa 1 por cima da imagem). O teclado da etapa 1 vale nos dois, com
+Voltar, Início e Recentes embaixo. Sair da tela (ou o app ir para o fundo) manda `stop`; voltar pede
+de novo. Pinça para ampliar só no celular ainda não existe.
 
 **Latência e banda (rede local, Wi-Fi 5):** captura e codificação 10 a 20 ms, rede 5 a 30 ms,
 decodificação 5 a 15 ms, exibição até 16 ms: alvo de 50 a 80 ms do PC até a tela do celular.

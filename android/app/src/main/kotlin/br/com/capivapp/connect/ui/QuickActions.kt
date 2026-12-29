@@ -12,6 +12,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.ContentPaste
 import androidx.compose.material.icons.rounded.Mouse
 import androidx.compose.material.icons.rounded.NotificationsActive
+import androidx.compose.material.icons.rounded.ScreenShare
 import androidx.compose.material.icons.rounded.UploadFile
 import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
@@ -52,7 +53,7 @@ private class QuickAction(
 class QuickActionScope(
     val device: DeviceSnapshot,
     val pickFiles: () -> Unit,
-    val openRemoteInput: () -> Unit,
+    val navigate: (Route) -> Unit,
     val toast: (Int) -> Unit,
 )
 
@@ -66,14 +67,16 @@ private val actions = listOf(
         Elo.plugins.get<FindMyPhonePlugin>().ringRemote(scope.device.id)
         scope.toast(R.string.ring_sent)
     },
-    QuickAction("mousepad", PacketTypes.MOUSEPAD_REQUEST, Icons.Rounded.Mouse, R.string.remote_input_title) { it.openRemoteInput() },
+    QuickAction("mousepad", PacketTypes.MOUSEPAD_REQUEST, Icons.Rounded.Mouse, R.string.remote_input_title) { it.navigate(Route.RemoteInput(it.device.id)) },
+    // Só o PC que mostra a tela anuncia que recebe `screen.request` (o LineageOS para PCs).
+    QuickAction("screenview", PacketTypes.ELO_SCREEN_REQUEST, Icons.Rounded.ScreenShare, R.string.screen_view_title) { it.navigate(Route.ScreenView(it.device.id)) },
 )
 
-/** Botões redondos de ação rápida (enviar arquivo, área de transferência, tocar, controle remoto). */
+/** Botões redondos de ação rápida (enviar arquivo, área de transferência, tocar, controle remoto, tela). */
 @Composable
 fun QuickActions(
     device: DeviceSnapshot,
-    onOpenRemoteInput: () -> Unit,
+    onNavigate: (Route) -> Unit,
     modifier: Modifier = Modifier,
     container: Color = MaterialTheme.colorScheme.surface,
     content: Color = MaterialTheme.colorScheme.primary,
@@ -89,7 +92,7 @@ fun QuickActions(
     val scope = QuickActionScope(
         device = device,
         pickFiles = { picker.launch(arrayOf("*/*")) },
-        openRemoteInput = onOpenRemoteInput,
+        navigate = onNavigate,
         toast = { Toast.makeText(context, it, Toast.LENGTH_SHORT).show() },
     )
     val visible = actions.filter { it.plugin in enabled && device.canReceive(it.type) }

@@ -16,6 +16,7 @@ import br.com.capivapp.connect.plugin.notifications.PcNotificationsPlugin
 import br.com.capivapp.connect.plugin.ping.PingPlugin
 import br.com.capivapp.connect.plugin.runcommand.RunCommandPlugin
 import br.com.capivapp.connect.plugin.screen.ScreenPlugin
+import br.com.capivapp.connect.plugin.screenview.ScreenViewerPlugin
 import br.com.capivapp.connect.plugin.share.SharePlugin
 import br.com.capivapp.connect.plugin.sms.SmsPlugin
 import br.com.capivapp.connect.plugin.systemvolume.SystemVolumePlugin
@@ -42,6 +43,7 @@ object PluginFactory {
         ConnectivityReportPlugin(context),
         CameraPlugin(context),
         ScreenPlugin(context),
+        ScreenViewerPlugin(),
         PingPlugin(context),
     )
 }

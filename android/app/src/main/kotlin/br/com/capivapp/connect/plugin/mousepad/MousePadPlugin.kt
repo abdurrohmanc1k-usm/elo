@@ -50,7 +50,8 @@ object SpecialKeys {
 /**
  * O celular como touchpad e teclado do PC (`kdeconnect.mousepad.request`). O PC diz por
  * `kdeconnect.mousepad.keyboardstate` se aceita a entrada: o PC com LineageOS manda `false` até a
- * pessoa ligar o controle remoto deste celular lá.
+ * pessoa ligar o controle remoto deste celular lá, e também enquanto está bloqueado, com o motivo
+ * em `reason`.
  */
 class MousePadPlugin : Plugin() {
     override val key = "mousepad"
@@ -60,6 +61,7 @@ class MousePadPlugin : Plugin() {
     override val handlers = mapOf(
         PacketTypes.MOUSEPAD_KEYBOARD_STATE to PacketHandler { device, packet, _ ->
             keyboardReady[device.id] = packet.bool("state") ?: false
+            refusals[device.id] = packet.string("reason").orEmpty()
         },
         PacketTypes.MOUSEPAD_ECHO to PacketHandler { _, _, _ -> },
     )
@@ -67,9 +69,15 @@ class MousePadPlugin : Plugin() {
     /** Ausente: o PC não disse (KDE Connect, versões antigas). `false`: o PC recusa a entrada. */
     val keyboardReady = DeviceStates<Boolean>()
 
+    /** Por que o PC recusa (`not_allowed`, `locked`); vazio quando ele não disse. */
+    val refusals = DeviceStates<String>()
+
     val settings by lazy { RemoteInputSettings(Elo.context) }
 
-    override fun onDisconnected(device: Device) = keyboardReady.remove(device.id)
+    override fun onDisconnected(device: Device) {
+        keyboardReady.remove(device.id)
+        refusals.remove(device.id)
+    }
 
     fun move(deviceId: String, dx: Float, dy: Float) = send(deviceId) {
         put("dx", dx.toDouble())
