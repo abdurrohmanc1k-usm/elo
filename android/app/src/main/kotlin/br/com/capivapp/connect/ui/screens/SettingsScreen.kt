@@ -72,9 +72,10 @@ private val languageLabels = mapOf(
     AppLocale.SYSTEM to R.string.language_system,
     AppLocale.ENGLISH to R.string.language_english,
     AppLocale.PORTUGUESE to R.string.language_portuguese,
+    AppLocale.RUSSIAN to R.string.language_russian,
 )
 
-/** Idioma do app: padrão do sistema, inglês ou português. */
+/** Idioma do app: padrão do sistema, inglês, português ou russo. */
 @Composable
 private fun LanguageRow() {
     val activity = LocalActivity.current ?: return

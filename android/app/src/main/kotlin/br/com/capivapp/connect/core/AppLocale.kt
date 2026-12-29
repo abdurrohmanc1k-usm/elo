@@ -18,8 +18,9 @@ object AppLocale {
     const val SYSTEM = ""
     const val ENGLISH = "en"
     const val PORTUGUESE = "pt-BR"
+    const val RUSSIAN = "ru"
 
-    val choices = listOf(SYSTEM, ENGLISH, PORTUGUESE)
+    val choices = listOf(SYSTEM, ENGLISH, PORTUGUESE, RUSSIAN)
 
     private const val PREFS = "elo_locale"
     private const val KEY_TAG = "tag"
