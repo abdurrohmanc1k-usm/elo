@@ -142,8 +142,8 @@ navegação, ícones arredondados, ícone adaptativo (dois elos) e splash screen
 
 ## Idiomas
 
-O app vem em inglês (`res/values`, padrão) e português do Brasil (`res/values-pt-rBR`; `values-pt` é cópia para os demais
-falantes de português). Por padrão segue o idioma do sistema. Em Configurações > Idioma o usuário escolhe Padrão do
-sistema, English ou Português. No Android 13+ a escolha usa o `LocaleManager` (a mesma lista de Configurações do Android >
+O app vem em inglês (`res/values`, padrão), português do Brasil (`res/values-pt-rBR`; `values-pt` é cópia para os demais
+falantes de português) e russo (`res/values-ru`, de abdurrohmanc1k-usm). Por padrão segue o idioma do sistema. Em
+Configurações > Idioma o usuário escolhe Padrão do sistema, English, Português ou Русский. No Android 13+ a escolha usa o `LocaleManager` (a mesma lista de Configurações do Android >
 Idioma do app, declarada em `res/xml/locales_config.xml`); antes disso `core/AppLocale.kt` guarda a escolha e aplica em
-`attachBaseContext` de cada Activity, Service e do Application. String nova entra nos três `strings.xml`.
+`attachBaseContext` de cada Activity, Service e do Application. String nova entra nos quatro `strings.xml`.

@@ -29,9 +29,13 @@ Connect não tem. Por isso também conversa com o KDE Connect oficial, o GSConne
 | Webcam | Câmera do celular como câmera do PipeWire | |
 | Tela | Espelhar e controlar o celular com mouse e teclado | |
 | Controle remoto (touchpad e teclado) | | Celular controla o computador (GNOME pelo portal; LineageOS para PCs pelo app do sistema) |
+| Tela do PC | | Ver a tela do PC no celular e controlar com toque, touchpad e teclado, depois que a pessoa permite no PC (LineageOS para PCs) |
+| Ponto de acesso | | O PC sem internet pede, e o celular passa o nome e a senha do ponto de acesso (LineageOS para PCs) |
 | Encontrar | Faz o computador tocar | Faz o celular tocar alto |
 | GNOME | Celular no topo da tela (bateria, sinal, o que toca, notificações, ações rápidas) e contatos e conversas na busca da Visão Geral | |
 | Mais | Bateria, sinal da operadora, contatos | Bateria, volume, bloquear, comandos |
+
+O app Android está na versão 0.4.0 e vem em inglês, português e russo (tradução de abdurrohmanc1k-usm).
 
 ## Estrutura
 
